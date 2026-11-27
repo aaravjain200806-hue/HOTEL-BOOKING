@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --font-dm-serif: 'DM Serif Display', Georgia, serif;
+  --font-manrope: 'Manrope', 'Inter', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: #F7F6F2;
+  color: #24282C;
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+::selection { background: #245B4D; color: #fff; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #F7F6F2; }
+::-webkit-scrollbar-thumb { background: #E4E5E1; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #777F82; }
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-navy text-white text-sm font-semibold rounded tracking-wide transition-all duration-150 hover:bg-navy-700 focus:outline-none focus:ring-2 focus:ring-navy focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-white text-navy text-sm font-semibold rounded border border-border tracking-wide transition-all duration-150 hover:bg-ivory hover:border-navy/30 focus:outline-none focus:ring-2 focus:ring-navy focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-forest {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-forest text-white text-sm font-semibold rounded tracking-wide transition-all duration-150 hover:bg-forest-700 focus:outline-none focus:ring-2 focus:ring-forest focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .input-base {
+    @apply w-full px-3 py-2.5 text-sm bg-white border border-border rounded text-charcoal placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy/50 transition-colors;
+  }
+  .card {
+    @apply bg-white border border-border rounded-lg shadow-card;
+  }
+  .section-title {
+    @apply font-serif text-2xl md:text-3xl text-navy leading-tight;
+  }
+  .label {
+    @apply text-xs font-semibold text-muted uppercase tracking-wider;
+  }
+}
